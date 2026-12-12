@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عربة التسوق | AY SE — سيف سامح حسني</title>
+  <meta name="description" content="مراجعة منتجاتك في عربة التسوق وإتمام الطلب بسهولة مع الإرسال عبر واتساب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand-logo" aria-label="العودة إلى الرئيسية - AY SE">
+        <span class="brand-logo__mark">AS</span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">AY SE</span>
+          <span class="brand-logo__owner">سيف سامح حسني</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="القائمة الرئيسية">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="products.html" class="nav-link">أقسام المنتجات</a>
+        <a href="cart.html" class="nav-link is-active">عربة التسوق</a>
+        <a href="reservation.html" class="nav-link">حجز المنتجات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="عربة التسوق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-btn__label">السلة</span>
+          <span class="cart-btn__badge is-empty js-cart-count">0</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="فتح قائمة التنقل"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="section-kicker">الطلب المباشر</span>
+        <h1 class="page-header__title">عربة التسوق</h1>
+        <p class="page-header__desc">
+          راجع المنتجات المختارة، عدّل الكميات كما تشاء، وأكمل طلبك ليظهر لك ملخص الطلب مع خيار الإرسال المباشر عبر واتساب.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="cart-layout">
+      <div class="container">
+        <!-- ملخص وتأكيد الطلب بعد الإتمام -->
+        <div class="confirmation-card" id="order-confirmation-section" hidden>
+          <div class="confirmation-card__head">
+            <div class="confirmation-card__badge">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h2>تم تجهيز ملخص طلبك بنجاح!</h2>
+              <p style="color: var(--text-secondary); font-size: 0.94rem;">
+                اضغط على زر واتساب أدناه لإرسال تفاصيل الطلب وتأكيده مباشرة مع فريق AY SE.
+              </p>
+            </div>
+          </div>
+
+          <div id="order-confirmation-details"></div>
+
+          <div class="confirmation-card__actions">
+            <a
+              href="#"
+              id="order-whatsapp-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--lg"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>إرسال الطلب عبر واتساب</span>
+            </a>
+            <button type="button" class="btn btn--outline" id="copy-order-btn">نسخ ملخص الطلب</button>
+            <button type="button" class="btn btn--dark" id="start-new-order-btn">إغلاق الملخص</button>
+          </div>
+        </div>
+
+        <!-- حالة السلة الفارغة -->
+        <div class="empty-state" id="cart-empty-state" hidden>
+          <div class="empty-state__icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+          <h2>عربة التسوق فارغة حالياً</h2>
+          <p>لم تقم بإضافة أي منتجات إلى عربة التسوق بعد. تصفح منتجاتنا واختر ما يناسبك.</p>
+          <div style="display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap;">
+            <a href="products.html" class="btn btn--gold">تصفح أقسام المنتجات</a>
+            <a href="reservation.html" class="btn btn--outline">الانتقال إلى حجز المنتجات</a>
+          </div>
+        </div>
+
+        <!-- شبكة السلة النشطة -->
+        <div class="cart-grid" id="cart-active-grid" hidden>
+          <div class="panel-card">
+            <div class="panel-card__header">
+              <div>
+                <h2 class="panel-card__title">المنتجات في السلة</h2>
+                <span style="color: var(--text-secondary); font-size: 0.86rem;" id="cart-items-count">0 قطعة</span>
+              </div>
+              <button type="button" class="btn btn--ghost-danger btn--sm" id="clear-cart-btn">
+                إفراغ السلة
+              </button>
+            </div>
+
+            <div class="cart-items-list" id="cart-items-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card__header">
+              <h2 class="panel-card__title">ملخص الفاتورة وإتمام الطلب</h2>
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>المجموع الفرعي</span>
+                <strong id="cart-subtotal">0 جنيه مصري</strong>
+              </div>
+              <div class="summary-line">
+                <span>تكلفة الشحن</span>
+                <strong id="cart-shipping">0 جنيه مصري</strong>
+              </div>
+              <div class="summary-line summary-line--total">
+                <span>الإجمالي النهائي</span>
+                <strong id="cart-total">0 جنيه مصري</strong>
+              </div>
+            </div>
+
+            <p class="shipping-hint" id="cart-shipping-hint"></p>
+
+            <form id="cart-checkout-form" class="form-stack" novalidate>
+              <div class="form-group">
+                <label for="cart-customer-name">الاسم الكامل *</label>
+                <input
+                  type="text"
+                  id="cart-customer-name"
+                  class="form-control"
+                  placeholder="مثال: أحمد محمد علي"
+                  required
+                />
+                <span class="form-error" id="cart-name-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="cart-customer-phone">رقم الهاتف / واتساب *</label>
+                <input
+                  type="tel"
+                  id="cart-customer-phone"
+                  class="form-control"
+                  placeholder="01XXXXXXXXX"
+                  required
+                />
+                <span class="form-error" id="cart-phone-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="cart-customer-address">المحافظة والعنوان بالتفصيل *</label>
+                <textarea
+                  id="cart-customer-address"
+                  rows="2"
+                  class="form-control"
+                  placeholder="المحافظة، المدينة، اسم الشارع، رقم العقار..."
+                  required
+                ></textarea>
+                <span class="form-error" id="cart-address-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="cart-customer-notes">ملاحظات إضافية (اختياري)</label>
+                <input
+                  type="text"
+                  id="cart-customer-notes"
+                  class="form-control"
+                  placeholder="مثال: المقاس المطلوب L أو موعد مناسب للتوصيل"
+                />
+              </div>
+
+              <button type="submit" class="btn btn--gold btn--lg btn--full">
+                <span>إتمام الطلب</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <span class="brand-logo__mark">AS</span>
+            <span class="brand-logo__text">
+              <span class="brand-logo__name">AY SE</span>
+              <span class="brand-logo__owner">سيف سامح حسني</span>
+            </span>
+          </a>
+          <p class="footer__desc">
+            العلامة التجارية الرسمية لصانع المحتوى سيف سامح حسني. منتجات مميزة بروح عصرية موجهة لجمهور يوتيوب في مصر والعالم العربي.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__title">روابط سريعة</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="products.html">أقسام المنتجات</a></li>
+            <li><a href="cart.html">عربة التسوق</a></li>
+            <li><a href="reservation.html">حجز المنتجات</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">التواصل والقنوات</h3>
+          <ul class="footer__links">
+            <li><a href="https://whatsapp.com/channel/0029Vb8HRwL8aKvRzignTx0c" target="_blank" rel="noopener noreferrer" class="js-whatsapp-channel-link">قناة الواتساب الرسمية</a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer" class="js-youtube-link">قناة اليوتيوب</a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer" class="js-whatsapp-direct-link">خدمة العملاء (واتساب)</a></li>
+            <li><a href="mailto:contact@ayse-store.com" class="js-email-link" data-fill-text="true">contact@ayse-store.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="current-year">2026</span> AY SE — جميع الحقوق محفوظة لسيف سامح حسني.</p>
+        <p>العملة المعتمدة: الجنيه المصري (EGP)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

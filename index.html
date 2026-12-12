@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AY SE | المتجر الرسمي — سيف سامح حسني</title>
+  <meta name="description" content="المتجر الرسمي لعلامة AY SE لصانع المحتوى سيف سامح حسني. اكتشف المنتجات الحصرية واطلب أو احجز الآن بالجنيه المصري." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- شريط التنقل الرئيسي -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand-logo" aria-label="العودة إلى الرئيسية - AY SE">
+        <span class="brand-logo__mark">AS</span>
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">AY SE</span>
+          <span class="brand-logo__owner">سيف سامح حسني</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="القائمة الرئيسية">
+        <a href="index.html" class="nav-link is-active">الرئيسية</a>
+        <a href="products.html" class="nav-link">أقسام المنتجات</a>
+        <a href="cart.html" class="nav-link">عربة التسوق</a>
+        <a href="reservation.html" class="nav-link">حجز المنتجات</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="عربة التسوق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-btn__label">السلة</span>
+          <span class="cart-btn__badge is-empty js-cart-count">0</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="فتح قائمة التنقل"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <main>
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content" data-reveal>
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot"></span>
+            <span>المتجر الرسمي لمجتمع يوتيوب</span>
+          </div>
+
+          <h1 class="hero__brand-title">AY SE</h1>
+          <p class="hero__owner">سيف سامح حسني</p>
+          <p class="hero__welcome">أهلاً بكم في عالم AY SE — حيث تجتمع البساطة مع الفخامة.</p>
+          <p class="hero__intro">
+            أنا سيف سامح حسني، صانع محتوى على يوتيوب ومؤسس علامة <strong>AY SE</strong>.
+            صممت هذا المتجر ليكون همزة الوصل بيننا بعيداً عن الشاشة، من خلال منتجات مختارة
+            بعناية وجودة تليق بكل متابع وداعم في رحلتنا.
+          </p>
+
+          <div class="hero__cta-group">
+            <a href="products.html" class="btn btn--gold btn--lg">
+              <span>اكتشف المنتجات</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </a>
+
+            <!-- يمكن تعديل رابط قناة اليوتيوب بسهولة من SITE_CONFIG.youtubeUrl في ملف js/main.js -->
+            <a
+              href="https://www.youtube.com/@AYSE_Official"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--youtube btn--lg js-youtube-link"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>قناتي على يوتيوب</span>
+            </a>
+
+            <a href="reservation.html" class="btn btn--outline btn--lg">
+              <span>حجز مسبق</span>
+            </a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="hero-stat">
+              <strong>جودة فاخرة</strong>
+              <span>خامات مختارة بعناية</span>
+            </div>
+            <div class="hero-stat">
+              <strong>توصيل سريع</strong>
+              <span>لجميع محافظات مصر</span>
+            </div>
+            <div class="hero-stat">
+              <strong>دعم مباشر</strong>
+              <span>طلب وحجز عبر واتساب</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media" data-reveal>
+          <div class="hero__photo-frame">
+            <!-- لاستبدال الصورة الشخصية: ضع صورتك داخل مجلد assets/images/ وقم بتحديث مسار src هنا -->
+            <img
+              src="assets/images/creator-saif.svg"
+              alt="سيف سامح حسني — مؤسس علامة AY SE"
+            />
+            <div class="hero__floating-badge">
+              <span>المؤسس وصانع المحتوى</span>
+              <strong>سيف سامح حسني</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم قناة الواتساب -->
+    <section class="section" style="padding-top: 1rem; padding-bottom: 2.5rem;">
+      <div class="container" data-reveal>
+        <div class="whatsapp-banner">
+          <div class="whatsapp-banner__content">
+            <div class="whatsapp-banner__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <h2 class="whatsapp-banner__title">انضم إلى قناة الواتساب الرسمية لـ AY SE</h2>
+              <p class="whatsapp-banner__desc">
+                كن أول من يعرف عن الإصدارات الحصرية، مواعيد نزول المنتجات الجديدة، والعروض الخاصة بمتابعي يوتيوب.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://whatsapp.com/channel/0029Vb8HRwL8aKvRzignTx0c"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--lg js-whatsapp-channel-link"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>اشترك في قناة الواتساب</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم المنتجات المختارة (Featured Products) -->
+    <section class="section section--alt" id="featured-products">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <span class="section-kicker">إصدارات مختارة</span>
+            <h2 class="section-title">المنتجات المميزة من AY SE</h2>
+            <p class="section-subtitle">
+              تشكيلة مختارة من أبرز منتجات العلامة، متاحة للشراء المباشر عبر السلة أو الحجز المسبق.
+            </p>
+          </div>
+          <a href="products.html" class="btn btn--outline">
+            <span>عرض جميع المنتجات</span>
+          </a>
+        </div>
+
+        <!-- يتم تعبئة البطاقات تلقائياً من js/products.js و js/main.js -->
+        <div class="products-grid" id="featured-products-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- قسم من أنا (About Me) -->
+    <section class="section" id="about-me">
+      <div class="container about-grid">
+        <div class="about-card" data-reveal>
+          <span class="section-kicker">من أنا</span>
+          <h2 class="section-title">سيف سامح حسني — مؤسس AY SE</h2>
+          <p class="about-card__text">
+            بدأت رحلتي على يوتيوب بشغف مشاركة الأفكار والتجارب مع جمهور رائع يشاركني نفس الطموح
+            والذوق. ومع نمو مجتمعنا، وُلدت فكرة <strong>AY SE</strong> لتقديم منتجات عملية وراقية
+            تعبر عن هويتنا المشتركة.
+          </p>
+          <p class="about-card__text">
+            كل قطعة هنا تمر بمراجعة دقيقة في التصميم والخامة والتغليف لتصلك بأعلى جودة ممكنة، مع
+            تجربة شراء أو حجز سهلة وواضحة بالكامل باللغة العربية.
+          </p>
+
+          <div class="social-row">
+            <a href="https://www.youtube.com/@AYSE_Official" target="_blank" rel="noopener noreferrer" class="social-pill js-youtube-link">يوتيوب</a>
+            <a href="https://whatsapp.com/channel/0029Vb8HRwL8aKvRzignTx0c" target="_blank" rel="noopener noreferrer" class="social-pill js-whatsapp-channel-link">قناة الواتساب</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill js-instagram-link">إنستغرام</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill js-tiktok-link">تيك توك</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill js-facebook-link">فيسبوك</a>
+          </div>
+        </div>
+
+        <div class="about-highlights" data-reveal>
+          <div class="highlight-item">
+            <div class="highlight-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <h3>تصميم وهوية فريدة</h3>
+              <p>لمسة سوداء وذهبية أنيقة تعكس الطابع العصري البسيط لعلامة AY SE.</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <div>
+              <h3>شراء مباشر أو حجز مسبق</h3>
+              <p>اختر بين الطلب الفوري عبر عربة التسوق أو حجز عدة منتجات مسبقاً بكل مرونة.</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <h3>تواصل فوري عبر واتساب</h3>
+              <p>تأكيد طلبك أو حجزك يتم برسالة واتساب جاهزة ومنسقة تلقائياً بضغطة زر.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل (Footer) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <span class="brand-logo__mark">AS</span>
+            <span class="brand-logo__text">
+              <span class="brand-logo__name">AY SE</span>
+              <span class="brand-logo__owner">سيف سامح حسني</span>
+            </span>
+          </a>
+          <p class="footer__desc">
+            العلامة التجارية الرسمية لصانع المحتوى سيف سامح حسني. منتجات مميزة بروح عصرية موجهة لجمهور يوتيوب في مصر والعالم العربي.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__title">روابط سريعة</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="products.html">أقسام المنتجات</a></li>
+            <li><a href="cart.html">عربة التسوق</a></li>
+            <li><a href="reservation.html">حجز المنتجات</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">التواصل والقنوات</h3>
+          <ul class="footer__links">
+            <li><a href="https://whatsapp.com/channel/0029Vb8HRwL8aKvRzignTx0c" target="_blank" rel="noopener noreferrer" class="js-whatsapp-channel-link">قناة الواتساب الرسمية</a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer" class="js-youtube-link">قناة اليوتيوب</a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer" class="js-whatsapp-direct-link">خدمة العملاء (واتساب)</a></li>
+            <li><a href="mailto:contact@ayse-store.com" class="js-email-link" data-fill-text="true">contact@ayse-store.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="current-year">2026</span> AY SE — جميع الحقوق محفوظة لسيف سامح حسني.</p>
+        <p>العملة المعتمدة: الجنيه المصري (EGP)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
